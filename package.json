@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-mlquant-benchmark",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness tools for reproducing the ml-quant-trading protocol v1 benchmark.",
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "docs",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node scripts/check-readiness.mjs && node test/register-tools.test.js && node test/manifest.test.js && node test/issue-draft.test.js && node test/validation.test.js",
+    "test": "node test/register-tools.test.js && node test/manifest.test.js && node test/issue-draft.test.js && node test/validation.test.js"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "quantitative-finance",
+    "benchmark",
+    "reproducibility",
+    "pytorch",
+    "mlquant"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/initial-d/dsh-plugin-mlquant-benchmark.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.7"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.7"
+  }
+}
